@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Undip Antar Jemput</title>
+<meta name="claude:search" content="Halaman pemesanan antar jemput, jastip, dan servis untuk area kampus Undip Tembalang. Pengguna memilih layanan, mengisi form, melihat perkiraan tarif, lalu mengirim pesanan lewat WhatsApp. Tampilan biru tua dan emas, mirip aplikasi ojek kampus.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5fa;--card:#fff;--ink:#0d1b3d;--mut:#566283;--line:#d8deeb;--navy:#0b2a6b;--gold:#f4b91f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1228;--card:#131d3a;--ink:#eef1fb;--mut:#a5b0d0;--line:#2a375e}}
+:root[data-theme="dark"]{--bg:#0a1228;--card:#131d3a;--ink:#eef1fb;--mut:#a5b0d0;--line:#2a375e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Plus Jakarta Sans',system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:0 16px 100px}
+header{background:var(--navy);color:#fff;margin:0 -16px;padding:18px 20px 54px;border-radius:0 0 28px 28px}
+h1{font-size:1.1rem;margin:0 0 14px}header p{margin:0;font-size:1.35rem;font-weight:800}
+.cari{margin-top:-36px;width:100%;text-align:left;padding:16px;box-shadow:0 8px 20px #0003}.cari small{display:block;color:var(--mut)}
+h2{font-size:1.15rem;margin:26px 0 10px}
+.chips{display:flex;gap:8px;margin-top:12px}.chips button{flex:1;border-radius:99px;padding:8px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.grid button{border:0;background:none;padding:0;font-size:.75rem;line-height:1.3}
+.grid b{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 6px;font-size:1.7rem;background:var(--card);border:1px solid var(--line);border-radius:18px}
+.promo{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory}
+.promo div{flex:0 0 85%;scroll-snap-align:start;background:var(--navy);color:#fff;border-radius:18px;padding:18px;border-right:10px solid var(--gold)}
+.promo h3{margin:0 0 4px}
+.tarif{display:flex;justify-content:space-between;gap:12px;width:100%;margin-bottom:8px;text-align:left}
+.page{display:none}.page.on{display:block}
+button,.btn{font:inherit;font-weight:600;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:14px 10px;text-decoration:none;text-align:center;display:block}
+.main{background:var(--gold);border-color:var(--gold);color:#0d1b3d;width:100%}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+ol{padding-left:20px}li{margin-bottom:6px}
+label{display:block;font-weight:600;margin:12px 0 0}
+input,select,textarea{width:100%;font:inherit;margin-top:4px;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+dialog{width:min(560px,94vw);max-height:88%;border:0;border-radius:20px;background:var(--card);color:var(--ink);padding:20px}
+dialog::backdrop{background:#0009}
+.row{display:flex;gap:8px;margin-top:10px}.row>*{flex:1}
+.hist{background:var(--card);border-radius:12px;padding:12px;margin-bottom:8px;white-space:pre-line;overflow-wrap:anywhere}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;background:var(--card);border-top:1px solid var(--line);padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px))}
+nav button{border:0;background:none;padding:0;font-size:.75rem;color:var(--mut)}nav button.on{color:var(--ink);font-weight:800}
+#peta{height:320px;border-radius:16px;margin-top:10px;position:relative;overflow:hidden;z-index:0;background:repeating-linear-gradient(0deg,transparent 0 31px,var(--line) 31px 32px),repeating-linear-gradient(90deg,var(--bg) 0 31px,var(--line) 31px 32px)}
+.leaflet-pane,.leaflet-tile,.leaflet-marker-icon,.leaflet-tooltip,.leaflet-pane>svg,.leaflet-top,.leaflet-bottom,.leaflet-tile-container{position:absolute;left:0;top:0}
+.leaflet-tile{width:256px;height:256px}.leaflet-overlay-pane{z-index:400}.leaflet-marker-pane{z-index:600}.leaflet-tooltip-pane{z-index:650}
+.leaflet-bottom{top:auto;bottom:0;left:auto;right:0;z-index:800;font-size:10px;background:#fffc;color:#000}
+.leaflet-container{touch-action:none}.leaflet-zoom-animated{transform-origin:0 0}
+.leaflet-tooltip{background:#fff;color:#0d1b3d;font-size:10px;padding:1px 5px;border-radius:5px;white-space:nowrap;pointer-events:none}
+.pin{font-size:26px;line-height:30px;text-align:center}
+.rute{stroke-dasharray:10 8;animation:jalan .6s linear infinite}@keyframes jalan{to{stroke-dashoffset:-18}}
+.page.on{animation:masuk .3s ease}@keyframes masuk{from{opacity:0;transform:translateY(10px)}}
+dialog[open]{margin:auto auto 0;width:min(640px,100%);max-width:100%;border-radius:24px 24px 0 0;animation:naik .35s ease}@keyframes naik{from{transform:translateY(100%)}}
+button{transition:transform .15s}button:active{transform:scale(.93)}
+.grid button:hover b{transform:translateY(-3px)}.grid b{transition:transform .2s;border-radius:50%}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.grid button:nth-child(1) b{background:#2fb35a}.grid button:nth-child(2) b{background:#2b8cf0}.grid button:nth-child(3) b{background:#f0483e}.grid button:nth-child(4) b{background:#9b51e0}.grid button:nth-child(5) b{background:#12b5c9}.grid button:nth-child(6) b{background:#f58a1f}.grid button:nth-child(7) b{background:#e83e8c}.grid button:nth-child(8) b{background:#f4b91f}
+.grid b{border:0;box-shadow:0 5px 12px #0003}
+header{background:linear-gradient(135deg,#0b2a6b,#1769e0 60%,#12b5c9)}
+.chips button{border:0;color:#fff;background:#1769e0}.chips button:nth-child(2){background:#1e8e4a}.chips button:nth-child(3){background:#d63a31}.chips button:nth-child(4){background:#7b3fc4}
+.promo div:nth-child(1){background:#157a3e}.promo div:nth-child(2){background:#c2341d}.promo div:nth-child(3){background:#6a35b1}
+.cari{border:2px solid #f4b91f}
+nav button.on{color:#1769e0}
+.leaflet-tile-pane{z-index:200}.loncat{display:block;animation:loncat 1.6s ease-in-out infinite}@keyframes loncat{50%{transform:translateY(-6px)}}
+</style>
+</head>
+<body>
+<main>
+<section class="page on" id="beranda">
+<header><h1>Undip Antar Jemput</h1>Halo, Sobat Undip 👋<p>Mau ke mana hari ini?</p></header>
+<button class="cari" data-s="0">📍 <b>Mau dijemput di mana?</b><small>Ketuk untuk isi lokasi jemput dan tujuan</small></button>
+<div class="chips"><button data-s="0">🛵 Motor</button><button data-s="1">🚘 Mobil</button><button data-s="2">🍔 Makanan</button></div>
+<h2>Layanan</h2><div class="grid" id="layanan"></div>
+<h2>Info</h2><div class="promo">
+<div><h3>Telat kuliah? Kami jemput.</h3>Motor dan mobil di sekitar Tembalang.</div>
+<div><h3>Malas keluar kos? Titip saja.</h3>Makanan, fotokopi, ATK, kebutuhan kos.</div>
+<div><h3>Servis sampai ke kos.</h3>AC dan motor tanpa antre bengkel.</div></div>
+<h2>Ulasan pelanggan</h2><div id="ulas"></div><button class="btn" data-u style="width:100%">⭐ Tulis Ulasan</button>
+<h2>Cara order</h2>
+<ol><li>Pilih layanan.</li><li>Isi lokasi dan detail pesanan.</li><li>Kirim ke admin lewat WhatsApp.</li><li>Tunggu konfirmasi driver atau teknisi.</li></ol>
+</section>
+<section class="page" id="pTarif"><h2>Tarif layanan</h2><div id="daftar"></div><p><small>Tarif antar dihitung dari jarak. Harga servis dikonfirmasi admin.</small></p></section>
+<section class="page" id="aktivitas"><h2>Aktivitas</h2><button class="tarif" id="segar">🔄 Segarkan Status</button><div id="riwayat"></div></section>
+<section class="page" id="bantuan"><h2>Bantuan</h2><p>Ada kendala atau mau tanya? Chat admin lewat WhatsApp.</p><a class="btn" id="chat" target="_blank" rel="noopener">💬 Chat Admin</a></section>
+<section class="page" id="akun"><h2>Akun</h2>
+<div class="hist">👤 <b id="nm">Pelanggan</b>
+<span id="jml"></span></div>
+<button class="tarif" id="pasang"><span>📲 Pasang Aplikasi<br><small>Tambahkan ke layar utama HP</small></span>›</button>
+<button class="tarif" id="tema"><span>🌙 Mode Gelap<br><small>Nyaman dipakai malam hari</small></span>›</button>
+<button class="tarif" data-u><span>⭐ Tulis Ulasan<br><small>Kritik dan saran buat kami</small></span>›</button>
+<button class="tarif" id="driver"><span>🛵 Mode Driver<br><small>Papan orderan (butuh PIN)</small></span>›</button>
+<button class="tarif" id="loker"><span>💼 Lowongan Driver<br><small>Daftar jadi driver</small></span>›</button>
+<small id="ket" style="display:block"></small>
+<div id="papan" hidden><label>PIN driver<input id="pin" type="password" inputmode="numeric"></label><div id="order"></div></div>
+<p><small>© 2026 Undip Antar Jemput. Layanan mandiri, bukan layanan resmi Universitas Diponegoro.</small></p></section>
+</main>
+<nav><button class="on" data-p="beranda">🏠<br>Beranda</button><button data-p="pTarif">🏷️<br>Tarif</button><button data-p="aktivitas">🧾<br>Aktivitas</button><button data-p="bantuan">💬<br>Bantuan</button><button data-p="akun">👤<br>Akun</button></nav>
+<dialog id="d"><form id="f">
+<h2 id="judul" style="margin-top:0"></h2>
+<label>Nama<input name="nama" required></label>
+<label>IG / TikTok (opsional)<input name="ig"></label>
+<label>Nomor WhatsApp<input name="wa" type="tel" required></label>
+<iframe id="gmap" title="Google Maps" loading="lazy" style="width:100%;height:320px;border:0;border-radius:16px;margin-top:10px"></iframe>
+<a class="btn" id="buka" target="_blank" rel="noopener">🗺️ Buka di Google Maps</a><small id="info"></small>
+<label><span id="lj"></span><input name="jemput" list="tempat" required></label>
+<div id="cepat" style="display:flex;gap:6px;overflow-x:auto;margin-top:8px"></div>
+<button type="button" id="gps">Pakai lokasi saya</button>
+<div id="antar">
+<label>Tujuan<input name="tujuan" list="tempat"></label>
+<label>Jarak perkiraan (km)<input name="km" type="number" min="0" step="0.1"></label>
+</div>
+<label>Jadwal<input name="jadwal" type="datetime-local"></label>
+<label><span id="lc"></span><textarea name="catatan" rows="3"></textarea></label>
+<p>Perkiraan tarif: <b id="tarif"></b></p>
+<button class="main">Pesan lewat WhatsApp</button>
+<div class="row"><button type="button" id="batal">Batal</button></div>
+</form></dialog>
+<datalist id="tempat"></datalist>
+<dialog id="du"><form id="fu"><h2>Tulis Ulasan</h2><label>Namamu<input name="n" required></label><label>Bintang<select name="b"><option value="5">⭐⭐⭐⭐⭐</option><option value="4">⭐⭐⭐⭐</option><option value="3">⭐⭐⭐</option><option value="2">⭐⭐</option><option value="1">⭐</option></select></label><label>Pengalamanmu<textarea name="t" required></textarea></label><br><button class="main">Kirim Ulasan</button><div class="row"><button type="button" data-x>Batal</button></div></form></dialog>
+<dialog id="dl"><form id="fl"><h2>Daftar Driver</h2><label>Nama lengkap<input name="n" required></label><label>Nomor WhatsApp<input name="w" type="tel" required></label><label>Domisili<input name="d" required></label><label>Kendaraan<select name="k"><option>Motor</option><option>Mobil</option></select></label><label>Tipe dan tahun kendaraan<input name="t" required></label><label>Punya SIM yang masih berlaku?<select name="s"><option>Ya</option><option>Belum</option></select></label><br><button class="main">Kirim lewat WhatsApp</button><div class="row"><button type="button" data-x>Batal</button></div></form></dialog>
+<dialog id="ok"><h2>✅ Tinggal satu langkah lagi</h2><p>Kirim pesananmu ke admin lewat WhatsApp.</p><a class="btn" id="k1" target="_blank" rel="noopener">💬 Kirim ke Admin</a><div class="row"><button type="button" data-x>Tutup</button></div></dialog>
+<script>
+const ADMIN="6289660770777";
+// [ikon, nama, tarif mulai, tambahan per km setelah 2 km, butuh tujuan]
+const S=[["🛵","Antar jemput motor",3500,2000,1],["🚘","Antar jemput mobil",13000,4000,1],["🍔","Antar makanan",8000,2000,1],["🛍️","Jastip",8000,2000,1],["❄️","Servis AC",85000,0,0],["🔧","Servis motor",15000,0,0],["💻","Remap ECU",250000,0,0],["🔌","Scan motor Honda",100000,0,0]];
+const P=["Gerbang Undip Tembalang","Widya Puraya","Perpustakaan Undip","Student Center Undip","Masjid Kampus Undip","Rusunawa Undip","Banjarsari","Tirto Agung","Baskoro","Bulusan","Ngesrep","Transmart Setiabudi","Stasiun Tawang","Stasiun Poncol","Bandara Ahmad Yani"];
+const $=id=>document.getElementById(id),rp=n=>"Rp "+n.toLocaleString("id-ID");
+let cur,hist=[];
+try{hist=JSON.parse(localStorage.getItem("uaj"))||[]}catch(e){}
+const price=()=>cur[2]+Math.ceil(Math.max(0,(+f.km.value||0)-2))*cur[3];
+const show=()=>$("tarif").textContent=cur[4]&&f.km.value?rp(price()):"mulai "+rp(cur[2]);
+const f=$("f").elements;
+function draw(){const r=$("riwayat");r.textContent=hist.length?"":"Belum ada pesanan. Pilih layanan di atas.";hist.forEach(t=>{const e=document.createElement("div");e.className="hist";e.textContent=t;r.append(e)})}
+S.forEach(s=>{const b=document.createElement("button");b.innerHTML=`<b>${s[0]}</b>${s[1]}`;b.onclick=()=>{cur=s;$("f").reset();$("judul").textContent=s[1];$("antar").hidden=!s[4];f.tujuan.required=!!s[4];$("lj").textContent=s[4]?(s[3]&&s[1].includes("jemput")?"Titik jemput":"Beli di / ambil dari"):"Alamat kos";$("lc").textContent=s[4]?"Detail pesanan atau catatan":"Keluhan dan tipe unit";show();$("d").showModal()};$("layanan").append(b);
+const r=document.createElement("button");r.className="tarif";r.innerHTML=`<span>${s[0]} ${s[1]}</span><b>mulai ${rp(s[2])}</b>`;r.onclick=b.onclick;$("daftar").append(r)});
+document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>$("layanan").children[b.dataset.s].click());
+document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{document.querySelectorAll(".page").forEach(x=>x.classList.toggle("on",x.id==b.dataset.p));document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x==b));scrollTo(0,0)});
+P.forEach(p=>$("tempat").append(new Option(p)));
+f.km.oninput=show;
+$("batal").onclick=()=>$("d").close();
+$("gps").onclick=()=>{const b=$("gps");if(!navigator.geolocation){b.textContent="Lokasi tidak tersedia, ketik manual";return}navigator.geolocation.getCurrentPosition(p=>{A=[p.coords.latitude,p.coords.longitude];f.jemput.value=url(A);gambar()},()=>b.textContent="Lokasi tidak bisa diambil, ketik manual")};
+const link=(t,no=ADMIN)=>`https://wa.me/${no}?text=${encodeURIComponent(t)}`;
+$("chat").href=link("Halo admin, saya mau tanya.");
+$("f").onsubmit=e=>{e.preventDefault();
+const t=[`Pesanan: ${cur[1]}`,`Nama: ${f.nama.value}`,`WA: ${f.wa.value}`,f.ig.value&&`IG/TikTok: ${f.ig.value}`,`${$("lj").textContent}: ${koor(f.jemput.value)?"https://maps.google.com/?q="+f.jemput.value:f.jemput.value}`,cur[4]&&`Tujuan: ${koor(f.tujuan.value)?"https://maps.google.com/?q="+f.tujuan.value:f.tujuan.value}`,f.jadwal.value&&`Jadwal: ${f.jadwal.value.replace("T"," ")}`,f.catatan.value&&`Catatan: ${f.catatan.value}`,`Perkiraan: ${$("tarif").textContent}`].filter(Boolean).join("\n");
+hist.unshift(t);try{localStorage.setItem("uaj",JSON.stringify(hist.slice(0,10)))}catch(x){}
+draw();$("k1").href=link(t);window.open(link(t),"_blank");simpan("uaj_nama",f.nama.value);akun();$("d").close();$("ok").showModal()};
+$("tema").onclick=()=>{const h=document.documentElement,dark=h.dataset.theme?h.dataset.theme=="dark":matchMedia("(prefers-color-scheme: dark)").matches;h.dataset.theme=dark?"light":"dark"};
+const K={"Gerbang Undip Tembalang":[-7.0561,110.4397],"Widya Puraya":[-7.0490,110.4383],"Perpustakaan Undip":[-7.0507,110.4402],"Banjarsari":[-7.0578,110.4432],"Bulusan":[-7.0553,110.4495],"Ngesrep":[-7.0432,110.4205],"Stasiun Tawang":[-6.9644,110.4278],"Bandara Ahmad Yani":[-6.9719,110.3749]};
+let A,B;
+const koor=v=>/^-?[\d.]+,\s*-?[\d.]+$/.test(v);
+const cari=v=>koor(v)||/semarang/i.test(v)?v:v+", Semarang";
+function gambar(){const a=f.jemput.value.trim(),b=cur[4]?f.tujuan.value.trim():"",e=encodeURIComponent;
+const q=a&&b?`saddr=${e(cari(a))}&daddr=${e(cari(b))}`:`q=${e(a?cari(a):"Universitas Diponegoro Tembalang")}`;
+$("gmap").src=`https://maps.google.com/maps?${q}&hl=id&output=embed`;
+$("buka").href=a&&b?`https://www.google.com/maps/dir/?api=1&origin=${e(cari(a))}&destination=${e(cari(b))}`:`https://www.google.com/maps/search/?api=1&query=${e(a?cari(a):"Universitas Diponegoro Tembalang")}`;
+A=K[a]||(koor(a)?a.split(",").map(Number):null);B=K[b]||(koor(b)?b.split(",").map(Number):null);
+if(A&&B){const r=Math.PI/180,h=Math.sin((B[0]-A[0])*r/2)**2+Math.cos(A[0]*r)*Math.cos(B[0]*r)*Math.sin((B[1]-A[1])*r/2)**2,km=12742*Math.asin(Math.sqrt(h))*1.3;f.km.value=km.toFixed(1);show();$("info").textContent=`Perkiraan ${km.toFixed(1)} km`}
+else $("info").textContent=b?"Isi jarak (km) sesuai yang tertera di Google Maps":""}
+const url=c=>`${c[0].toFixed(6)},${c[1].toFixed(6)}`;
+const dlg=$("d"),buka=dlg.showModal.bind(dlg);dlg.showModal=()=>{buka();dlg.scrollTop=0;gambar()};
+for(const n of ["jemput","tujuan"])f[n].addEventListener("change",()=>{f.km.value="";show();gambar()});
+const pr=document.querySelector(".promo");let i=0;
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches)setInterval(()=>{if(!pr.offsetParent)return;i=(i+1)%pr.children.length;pr.scrollTo({left:pr.children[i].offsetLeft-pr.offsetLeft,behavior:"smooth"})},4000);
+const PIN="12466";
+const ambil=k=>{try{return localStorage.getItem(k)}catch(e){return null}},simpan=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+function akun(){$("nm").textContent=ambil("uaj_nama")||"Pelanggan";$("jml").textContent=hist.length?`${hist.length} pesanan di perangkat ini`:"Belum ada pesanan"}
+let U=[];try{U=JSON.parse(ambil("uaj_ulas"))||[]}catch(e){}
+function ulasan(){const r=$("ulas");r.textContent=U.length?"":"Belum ada ulasan. Jadilah yang pertama.";U.forEach(u=>{const e=document.createElement("div");e.className="hist";e.textContent=u;r.append(e)})}
+document.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>$("du").showModal());
+document.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
+$("fu").onsubmit=e=>{e.preventDefault();const v=$("fu").elements,t=`${"⭐".repeat(+v.b.value)}\n${v.t.value}\n(${v.n.value})`;U.unshift(t);simpan("uaj_ulas",JSON.stringify(U.slice(0,10)));ulasan();$("fu").reset();$("du").close();$("k1").href=link("Ulasan:\n"+t);$("ok").showModal()};
+$("segar").onclick=()=>{draw();akun();$("segar").textContent="✅ Daftar diperbarui"};
+let tunda;addEventListener("beforeinstallprompt",e=>{e.preventDefault();tunda=e});
+$("pasang").onclick=()=>tunda?tunda.prompt():$("ket").textContent="Buka menu browser, lalu pilih “Tambahkan ke layar utama”.";
+$("driver").onclick=()=>{$("papan").hidden=!$("papan").hidden};
+$("pin").oninput=()=>$("order").textContent=$("pin").value==PIN?(hist.join("\n\n")||"Belum ada orderan."):"";
+$("order").style.whiteSpace="pre-line";
+for(const n of P.slice(0,8)){const b=document.createElement("button");b.type="button";b.textContent=n;b.style.cssText="flex:none;padding:6px 12px";b.onclick=()=>{const t=cur[4]&&f.jemput.value?f.tujuan:f.jemput;t.value=n;t.dispatchEvent(new Event("change"))};$("cepat").append(b)}
+$("loker").onclick=()=>$("dl").showModal();
+$("fl").onsubmit=e=>{e.preventDefault();const v=$("fl").elements,t=`Daftar driver\nNama: ${v.n.value}\nWA: ${v.w.value}\nDomisili: ${v.d.value}\nKendaraan: ${v.k.value}, ${v.t.value}\nSIM: ${v.s.value}`;$("k1").href=link(t);window.open(link(t),"_blank");$("fl").reset();$("dl").close();$("ok").showModal()};
+draw();akun();ulasan();
+</script>
+</body>
+</html>
